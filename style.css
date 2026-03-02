@@ -1,0 +1,197 @@
+:root{
+  --bg: #0b1220;
+  --card: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.12);
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.72);
+  --accent: rgba(120, 180, 255, 0.9);
+  --shadow: 0 10px 30px rgba(0,0,0,0.45);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background:
+    radial-gradient(1200px 600px at 20% 15%, rgba(120,180,255,0.15), transparent 55%),
+    radial-gradient(900px 500px at 80% 85%, rgba(130,255,180,0.10), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.wrap{
+  width:min(900px, 92vw);
+  padding: 28px 16px;
+}
+
+.header{
+  display:flex;
+  gap:12px;
+  align-items:flex-end;
+  justify-content:space-between;
+  margin-bottom: 14px;
+}
+h1{
+  margin:0;
+  font-size: clamp(18px, 3.2vw, 26px);
+  letter-spacing: 0.2px;
+}
+.sub{
+  margin:0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  overflow:hidden;
+}
+
+.quote{
+  position: relative;
+  min-height: 120px;
+  padding: 12px 12px 6px;
+  border-radius: 14px;
+  border: 1px dashed rgba(255,255,255,0.16);
+  background: rgba(0,0,0,0.18);
+}
+
+.quoteText{
+  margin:0;
+  font-size: clamp(16px, 2.6vw, 22px);
+  line-height: 1.45;
+  letter-spacing: 0.1px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .22s ease, transform .22s ease;
+  white-space: pre-wrap;
+}
+.quoteText.show{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.meta{
+  margin-top: 10px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:space-between;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.controls{
+  margin-top: 14px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.btnRow{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+button{
+  appearance:none;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 14px;
+  cursor:pointer;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  transition: transform .06s ease, background .15s ease, border-color .15s ease;
+  user-select:none;
+}
+button:hover{
+  background: rgba(255,255,255,0.10);
+  border-color: rgba(255,255,255,0.22);
+}
+button:active{
+  transform: translateY(1px);
+}
+
+.primary{
+  background: rgba(120,180,255,0.18);
+  border-color: rgba(120,180,255,0.38);
+}
+.primary:hover{
+  background: rgba(120,180,255,0.26);
+  border-color: rgba(120,180,255,0.52);
+}
+
+.toggles{
+  display:flex;
+  gap:14px;
+  align-items:center;
+  flex-wrap:wrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+.toggle{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  padding: 8px 10px;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 14px;
+  background: rgba(0,0,0,0.16);
+}
+input[type="checkbox"]{
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor:pointer;
+}
+
+.toast{
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.16);
+  color: rgba(255,255,255,0.9);
+  padding: 10px 12px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events:none;
+  transition: opacity .18s ease, transform .18s ease;
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+}
+.toast.show{
+  opacity: 1;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+.footer{
+  margin-top: 10px;
+  color: rgba(255,255,255,0.55);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+code.kbd{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  padding: 2px 6px;
+  border-radius: 10px;
+}

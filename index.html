@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bölcsesség dobó – A békés harcos útja (üzenetek)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>🧘 Bölcsesség dobó</h1>
+        <p class="sub">Gombnyomásra kapsz egy üzenetet a fenti gyűjteményből (nem szó szerinti filmidézet).</p>
+      </div>
+      <div class="sub" id="counter"></div>
+    </div>
+
+    <div class="card">
+      <div class="quote" aria-live="polite">
+        <p class="quoteText" id="quoteText">Kattints a „Dobj egy bölcsességet” gombra.</p>
+        <div class="meta">
+          <span id="tag">—</span>
+          <span id="hint">Tipp: <code class="kbd">Space</code> = dobás</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="btnRow">
+          <button class="primary" id="btnNext" type="button">🎲 Dobj egy bölcsességet</button>
+          <button id="btnCopy" type="button">📋 Másolás</button>
+          <button id="btnReset" type="button">↺ Reset</button>
+        </div>
+
+        <div class="toggles">
+          <label class="toggle" title="Ne adja egymás után ugyanazt">
+            <input id="noRepeat" type="checkbox" checked />
+            <span>Ne ismételjen azonnal</span>
+          </label>
+
+          <label class="toggle" title="Nyomj Space-t dobáshoz">
+            <input id="spaceKey" type="checkbox" checked />
+            <span>Space gyorsbillentyű</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="footer">
+        Forrás: a beszélgetésben összegyűjtött <em>üzenetek / tanítások</em> listája (parafrázisok). ⚖️
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
