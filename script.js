@@ -1,27 +1,34 @@
   // Gyűjtemény: a fenti üzenetekből, rövid, nem szó szerinti formában.
     const wisdom = [
-      { text: "Hol vagy? Itt. Mikor? Most.", tag: "Jelenlét" },
-      { text: "Nincs „különleges” pillanat – csak a pillanat van.", tag: "Jelenlét" },
-      { text: "A szenvedés gyakran a gondolatokból jön, nem a valóságból.", tag: "Elme" },
-      { text: "Tudás ≠ bölcsesség. A tapasztalat számít.", tag: "Tanulás" },
-      { text: "Az út fontosabb, mint az eredmény.", tag: "Fókusz" },
-      { text: "A kontroll igénye félelemből fakadhat.", tag: "Elengedés" },
-      { text: "Az elengedés nem passzivitás, hanem tisztább cselekvés.", tag: "Elengedés" },
-      { text: "A fegyelem kényelmetlen – de szabadságot ad.", tag: "Fegyelem" },
-      { text: "Nem a gondolataid vagy; csak észleled őket.", tag: "Ego" },
-      { text: "A bizonyítási kényszer instabil önértékeléshez vezet.", tag: "Ego" },
-      { text: "A krízis lehet ébresztő, nem büntetés.", tag: "Fordulópont" },
-      { text: "A fájdalom kapu lehet: bont, hogy újat építs.", tag: "Átalakulás" },
-      { text: "A csend kényelmetlen annak, aki az elméjével azonosul.", tag: "Csend" },
-      { text: "A test nem hazudik: jelenlétet tanít.", tag: "Test" },
-      { text: "A félelem energiája átalakítható fókuszba.", tag: "Bátorság" },
-      { text: "A múlt nem határozza meg automatikusan a jövőt.", tag: "Bátorság" },
-      { text: "A boldogság sokszor szemlélet: választás és gyakorlás.", tag: "Szemlélet" },
-      { text: "A hála nem dísz, hanem tréning.", tag: "Szemlélet" },
-      { text: "A harcos nem reagál automatikusan: választ.", tag: "Harcos" },
-      { text: "A rugalmasság erő, nem gyengeség.", tag: "Bizalom" },
-      { text: "A végesség perspektívát ad: az élet nem „majd egyszer” kezdődik.", tag: "Perspektíva" },
-      { text: "A teljesítmény következmény – nem identitás.", tag: "Identitás" }
+      {
+        title: "A kifogások rendszere",
+        tag: "Felelősség",
+        lines: [
+          "„Majd ha…” = halogatás.",
+          "A körülmények hibáztatása felelősségelhárítás.",
+          "A szenvedés fenntartható identitássá válhat."
+        ]
+      },
+
+      // Példa még 1-2 elemre, hogy lásd a mintát (a többit ugyanígy töltsd):
+      {
+        title: "A jelen pillanat az egyetlen valóság",
+        tag: "Jelenlét",
+        lines: [
+          "Nincs „különleges” pillanat – csak a pillanat van.",
+          "A boldogság nem a jövőben lakik.",
+          "A teljes figyelem megváltoztatja az élményt."
+        ]
+      },
+      {
+        title: "A tudás nem egyenlő a bölcsességgel",
+        tag: "Tanulás",
+        lines: [
+          "Az információ önmagában kevés.",
+          "A tapasztalat alakít át.",
+          "A megélésből lesz belső tudás."
+        ]
+      }
     ];
 
     const els = {
@@ -74,8 +81,9 @@
       // animáció
       els.quoteText.classList.remove("show");
       window.setTimeout(() => {
-        els.quoteText.textContent = item.text;
-        els.tag.textContent = `🏷️ ${item.tag}`;
+      const body = item.lines.map(l => `• ${l}`).join("\n");
+      els.quoteText.textContent = `${item.title}\n\n${body}`;
+      els.tag.textContent = `🏷️ ${item.tag}`;
         els.quoteText.classList.add("show");
       }, 80);
     }
